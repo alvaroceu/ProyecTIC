@@ -16,8 +16,8 @@
                 </p>
             </div>
             <div class="hero-image">
-                <div class="image-placeholder">
-                    <span>✨ Imagen de equipo / proyecto ✨</span>
+                <div class="about-logo">
+                    <img src="/img/logo.png" alt="Logo de ProyecTIC">
                 </div>
             </div>
         </section>
@@ -25,10 +25,11 @@
         <section class="team-section">
             <h2 class="section-title">Nuestro equipo</h2>
             <div class="team-grid">
-                <% team.forEach((name) => { %>
+                <% team.forEach((member) => { %>
                     <div class="team-card">
                         <div class="team-avatar"></div>
-                        <h4 class="team-name"><%= name %></h4>
+                        <h4 class="team-name"><%= member.name %></h4>
+                        <a href="mailto:<%= member.email %>" class="team-email"><%= member.email.split('@')[0] %><wbr>@<%= member.email.split('@')[1] %></a>
                     </div>
                 <% }) %>
             </div>

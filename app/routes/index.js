@@ -4,7 +4,12 @@ const { ContactMessage } = require('../database');
 
 const router = express.Router();
 
-const TEAM = ['Álvaro Sánchez Mateos', 'Íñigo González Gámez', 'Adriana Ramírez Medina', 'Vega Yebra Hernández'];
+const TEAM = [
+  { name: 'Álvaro Sánchez Mateos', email: 'alvaro.sanchezmateos@proyectic.es' },
+  { name: 'Íñigo González Gámez', email: 'inigo.gonzalezgamez@proyectic.es' },
+  { name: 'Adriana Ramírez Medina', email: 'adriana.ramirezmedina@proyectic.es' },
+  { name: 'Vega Yebra Hernández', email: 'vega.yebrahernandez@proyectic.es' },
+];
 
 function renderContact(req, res, status, error = null, values = {}) {
   const success = req.session.flash || null;
