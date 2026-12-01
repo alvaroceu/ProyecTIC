@@ -15,9 +15,23 @@
         <div class="profile-card">
             <div class="profile-grid">
                 <div class="profile-photo-col">
-                    <div class="profile-photo-placeholder">
-                        <span class="profile-initial"><%= user.name.charAt(0).toUpperCase() %></span>
-                    </div>
+                    <% if (user.avatar) { %>
+                        <img src="/uploads/avatars/<%= user.avatar %>" alt="Foto de perfil" class="profile-photo">
+                    <% } else { %>
+                        <div class="profile-photo-placeholder">
+                            <span class="profile-initial"><%= user.name.charAt(0).toUpperCase() %></span>
+                        </div>
+                    <% } %>
+
+                    <form method="post" action="/profile/avatar" enctype="multipart/form-data" class="avatar-form">
+                        <label for="avatar" class="btn btn-outline">Cambiar foto</label>
+                        <input type="file" id="avatar" name="avatar" accept="image/jpeg,image/png" hidden>
+                    </form>
+                    <% if (user.avatar) { %>
+                        <form method="post" action="/profile/avatar/delete">
+                            <button type="submit" class="btn btn-outline avatar-remove-btn">Quitar foto</button>
+                        </form>
+                    <% } %>
                 </div>
 
                 <div class="profile-form-col">
@@ -32,21 +46,27 @@
                             <input type="email" id="email" value="<%= user.email %>" readonly>
                         </div>
 
-                        <div class="form-group">
-                            <label for="current-password">Contraseña actual (solo si vas a cambiarla)</label>
-                            <input type="password" id="current-password" name="currentPassword" placeholder="••••••••" autocomplete="current-password">
-                        </div>
+                        <details class="password-section" <%= passwordOpen ? 'open' : '' %>>
+                            <summary class="btn btn-outline">Cambiar contraseña</summary>
 
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="new-password">Nueva contraseña</label>
-                                <input type="password" id="new-password" name="newPassword" placeholder="••••••••" autocomplete="new-password" minlength="<%= minPasswordLength %>">
+                            <div class="password-fields">
+                                <div class="form-group">
+                                    <label for="current-password">Contraseña actual</label>
+                                    <input type="password" id="current-password" name="currentPassword" placeholder="••••••••" autocomplete="current-password">
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="new-password">Nueva contraseña</label>
+                                        <input type="password" id="new-password" name="newPassword" placeholder="••••••••" autocomplete="new-password" minlength="<%= minPasswordLength %>">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="new-password-confirm">Repetir contraseña</label>
+                                        <input type="password" id="new-password-confirm" name="newPasswordConfirm" placeholder="••••••••" autocomplete="new-password" minlength="<%= minPasswordLength %>">
+                                    </div>
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label for="new-password-confirm">Repetir contraseña</label>
-                                <input type="password" id="new-password-confirm" name="newPasswordConfirm" placeholder="••••••••" autocomplete="new-password" minlength="<%= minPasswordLength %>">
-                            </div>
-                        </div>
+                        </details>
 
                         <div class="profile-actions">
                             <button type="submit" class="btn btn-primary">Guardar</button>

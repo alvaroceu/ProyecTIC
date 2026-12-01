@@ -10,7 +10,7 @@
 
     <header class="main-header">
         <div class="header-left">
-            <a href="/" class="logo-link">
+            <a href="<%= user ? '/boards' : '/' %>" class="logo-link">
                 <img src="/img/logo.png" alt="ProyecTIC Logo" class="logo">
             </a>
             <% if (user) { %>
@@ -22,7 +22,11 @@
         <div class="header-right">
             <% if (user) { %>
                 <div class="user-menu">
-                    <span class="header-avatar"><%= user.name.charAt(0).toUpperCase() %></span>
+                    <% if (user.avatar) { %>
+                        <img src="/uploads/avatars/<%= user.avatar %>" alt="" class="header-avatar header-avatar-img">
+                    <% } else { %>
+                        <span class="header-avatar"><%= user.name.charAt(0).toUpperCase() %></span>
+                    <% } %>
                     <a href="/profile" class="user-dropdown-btn"><%= user.name %></a>
                     <form method="post" action="/logout">
                         <button type="submit" class="btn btn-outline logout-btn">Cerrar sesión</button>
